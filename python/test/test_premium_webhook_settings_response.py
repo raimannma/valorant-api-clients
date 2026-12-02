@@ -37,9 +37,14 @@ class TestPremiumWebhookSettingsResponse(unittest.TestCase):
             return PremiumWebhookSettingsResponse(
                 id = henrikdev_api_client.models.bson_object_id_response.BsonObjectIdResponse(
                     __oid = 'bf325375e030fccba0091731', ),
+                consecutive_failures = 56,
                 created_at = henrikdev_api_client.models.bson_date_time_response.BsonDateTimeResponse(
                     __date = henrikdev_api_client.models.bson_milliseconds_response.BsonMillisecondsResponse(
                         __number_long = '', ), ),
+                disabled_at = henrikdev_api_client.models.bson_date_time_response.BsonDateTimeResponse(
+                    __date = henrikdev_api_client.models.bson_milliseconds_response.BsonMillisecondsResponse(
+                        __number_long = '', ), ),
+                disabled_reason = '',
                 enabled = True,
                 events = [
                     'MATCH'
@@ -55,6 +60,7 @@ class TestPremiumWebhookSettingsResponse(unittest.TestCase):
             )
         else:
             return PremiumWebhookSettingsResponse(
+                consecutive_failures = 56,
                 created_at = henrikdev_api_client.models.bson_date_time_response.BsonDateTimeResponse(
                     __date = henrikdev_api_client.models.bson_milliseconds_response.BsonMillisecondsResponse(
                         __number_long = '', ), ),

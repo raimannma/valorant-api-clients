@@ -7,6 +7,9 @@ Method | HTTP request | Description
 [**AddWebhookUser**](PremiumAPI.md#AddWebhookUser) | **Post** /public/v1/premium/webhook/users | Add premium webhook user
 [**DeleteWebhookUser**](PremiumAPI.md#DeleteWebhookUser) | **Delete** /public/v1/premium/webhook/users/{id} | Delete premium webhook user
 [**GetWebhookSettings**](PremiumAPI.md#GetWebhookSettings) | **Get** /public/v1/premium/webhook | Get premium webhook settings
+[**ListWebhookDeliveries**](PremiumAPI.md#ListWebhookDeliveries) | **Get** /public/v1/premium/webhook/deliveries | List premium webhook deliveries
+[**RedeliverWebhookUser**](PremiumAPI.md#RedeliverWebhookUser) | **Post** /public/v1/premium/webhook/users/{id}/redeliver | Redeliver the latest match for a tracked user
+[**TestWebhook**](PremiumAPI.md#TestWebhook) | **Post** /public/v1/premium/webhook/test | Send a test event to the configured webhook URL
 [**UpdateWebhookUser**](PremiumAPI.md#UpdateWebhookUser) | **Put** /public/v1/premium/webhook/users/{id} | Update premium webhook user
 
 
@@ -187,6 +190,201 @@ Other parameters are passed through a pointer to a apiGetWebhookSettingsRequest 
 ### Return type
 
 [**PremiumWebhookGetResponse**](PremiumWebhookGetResponse.md)
+
+### Authorization
+
+[api_key_query](../README.md#api_key_query), [api_key_header](../README.md#api_key_header)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListWebhookDeliveries
+
+> map[string]interface{} ListWebhookDeliveries(ctx).Limit(limit).Execute()
+
+List premium webhook deliveries
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/raimannma/valorant-api-clients"
+)
+
+func main() {
+	limit := int32(56) // int32 | Number of deliveries to return, newest first. Default 50, maximum 200. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PremiumAPI.ListWebhookDeliveries(context.Background()).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PremiumAPI.ListWebhookDeliveries``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListWebhookDeliveries`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `PremiumAPI.ListWebhookDeliveries`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListWebhookDeliveriesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int32** | Number of deliveries to return, newest first. Default 50, maximum 200. | 
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[api_key_query](../README.md#api_key_query), [api_key_header](../README.md#api_key_header)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RedeliverWebhookUser
+
+> map[string]interface{} RedeliverWebhookUser(ctx, id).Execute()
+
+Redeliver the latest match for a tracked user
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/raimannma/valorant-api-clients"
+)
+
+func main() {
+	id := "id_example" // string | Tracked user MongoDB ObjectId: 24 hexadecimal characters
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PremiumAPI.RedeliverWebhookUser(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PremiumAPI.RedeliverWebhookUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RedeliverWebhookUser`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `PremiumAPI.RedeliverWebhookUser`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | Tracked user MongoDB ObjectId: 24 hexadecimal characters | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRedeliverWebhookUserRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+**map[string]interface{}**
+
+### Authorization
+
+[api_key_query](../README.md#api_key_query), [api_key_header](../README.md#api_key_header)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TestWebhook
+
+> map[string]interface{} TestWebhook(ctx).Execute()
+
+Send a test event to the configured webhook URL
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/raimannma/valorant-api-clients"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.PremiumAPI.TestWebhook(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `PremiumAPI.TestWebhook``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TestWebhook`: map[string]interface{}
+	fmt.Fprintf(os.Stdout, "Response from `PremiumAPI.TestWebhook`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTestWebhookRequest struct via the builder pattern
+
+
+### Return type
+
+**map[string]interface{}**
 
 ### Authorization
 

@@ -33,6 +33,7 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
+ * @param consecutiveFailures
  * @param createdAt
  * @param enabled
  * @param events
@@ -43,10 +44,15 @@ import com.squareup.moshi.JsonClass
  * @param url
  * @param userid
  * @param id
+ * @param disabledAt
+ * @param disabledReason
  */
 
 
 data class PremiumWebhookSettingsResponse (
+
+    @Json(name = "consecutive_failures")
+    val consecutiveFailures: kotlin.Int,
 
     @Json(name = "created_at")
     val createdAt: BsonDateTimeResponse,
@@ -76,7 +82,13 @@ data class PremiumWebhookSettingsResponse (
     val userid: kotlin.String,
 
     @Json(name = "_id")
-    val id: BsonObjectIdResponse? = null
+    val id: BsonObjectIdResponse? = null,
+
+    @Json(name = "disabled_at")
+    val disabledAt: BsonDateTimeResponse? = null,
+
+    @Json(name = "disabled_reason")
+    val disabledReason: kotlin.String? = null
 
 ) {
 

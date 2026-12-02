@@ -5,7 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **_id** | Option<[**models::BsonObjectIdResponse**](BsonObjectIdResponse.md)> |  | [optional]
+**consecutive_failures** | **i32** |  | 
 **created_at** | [**models::BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | 
+**disabled_at** | Option<[**models::BsonDateTimeResponse**](BsonDateTimeResponse.md)> |  | [optional]
+**disabled_reason** | Option<**String**> |  | [optional]
 **enabled** | **bool** |  | 
 **events** | [**Vec<models::PremiumWebhookEvent>**](PremiumWebhookEvent.md) |  | 
 **match_response_schema** | [**models::PremiumWebhookMatchVersion**](PremiumWebhookMatchVersion.md) |  | 

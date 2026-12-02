@@ -5,7 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to [**NullableBsonObjectIdResponse**](BsonObjectIdResponse.md) |  | [optional] 
+**ConsecutiveFailures** | **int32** |  | 
 **CreatedAt** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | 
+**DisabledAt** | Pointer to [**NullableBsonDateTimeResponse**](BsonDateTimeResponse.md) |  | [optional] 
+**DisabledReason** | Pointer to **NullableString** |  | [optional] 
 **Enabled** | **bool** |  | 
 **Events** | [**[]PremiumWebhookEvent**](PremiumWebhookEvent.md) |  | 
 **MatchResponseSchema** | [**PremiumWebhookMatchVersion**](PremiumWebhookMatchVersion.md) |  | 
@@ -19,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewPremiumWebhookSettingsResponse
 
-`func NewPremiumWebhookSettingsResponse(createdAt BsonDateTimeResponse, enabled bool, events []PremiumWebhookEvent, matchResponseSchema PremiumWebhookMatchVersion, mmrHistoryResponseSchema PremiumWebhookMmrHistoryVersion, secret string, updatedAt BsonDateTimeResponse, url string, userid string, ) *PremiumWebhookSettingsResponse`
+`func NewPremiumWebhookSettingsResponse(consecutiveFailures int32, createdAt BsonDateTimeResponse, enabled bool, events []PremiumWebhookEvent, matchResponseSchema PremiumWebhookMatchVersion, mmrHistoryResponseSchema PremiumWebhookMmrHistoryVersion, secret string, updatedAt BsonDateTimeResponse, url string, userid string, ) *PremiumWebhookSettingsResponse`
 
 NewPremiumWebhookSettingsResponse instantiates a new PremiumWebhookSettingsResponse object
 This constructor will assign default values to properties that have it defined,
@@ -69,6 +72,26 @@ HasId returns a boolean if a field has been set.
 `func (o *PremiumWebhookSettingsResponse) UnsetId()`
 
 UnsetId ensures that no value is present for Id, not even an explicit nil
+### GetConsecutiveFailures
+
+`func (o *PremiumWebhookSettingsResponse) GetConsecutiveFailures() int32`
+
+GetConsecutiveFailures returns the ConsecutiveFailures field if non-nil, zero value otherwise.
+
+### GetConsecutiveFailuresOk
+
+`func (o *PremiumWebhookSettingsResponse) GetConsecutiveFailuresOk() (*int32, bool)`
+
+GetConsecutiveFailuresOk returns a tuple with the ConsecutiveFailures field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConsecutiveFailures
+
+`func (o *PremiumWebhookSettingsResponse) SetConsecutiveFailures(v int32)`
+
+SetConsecutiveFailures sets ConsecutiveFailures field to given value.
+
+
 ### GetCreatedAt
 
 `func (o *PremiumWebhookSettingsResponse) GetCreatedAt() BsonDateTimeResponse`
@@ -89,6 +112,76 @@ and a boolean to check if the value has been set.
 SetCreatedAt sets CreatedAt field to given value.
 
 
+### GetDisabledAt
+
+`func (o *PremiumWebhookSettingsResponse) GetDisabledAt() BsonDateTimeResponse`
+
+GetDisabledAt returns the DisabledAt field if non-nil, zero value otherwise.
+
+### GetDisabledAtOk
+
+`func (o *PremiumWebhookSettingsResponse) GetDisabledAtOk() (*BsonDateTimeResponse, bool)`
+
+GetDisabledAtOk returns a tuple with the DisabledAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisabledAt
+
+`func (o *PremiumWebhookSettingsResponse) SetDisabledAt(v BsonDateTimeResponse)`
+
+SetDisabledAt sets DisabledAt field to given value.
+
+### HasDisabledAt
+
+`func (o *PremiumWebhookSettingsResponse) HasDisabledAt() bool`
+
+HasDisabledAt returns a boolean if a field has been set.
+
+### SetDisabledAtNil
+
+`func (o *PremiumWebhookSettingsResponse) SetDisabledAtNil(b bool)`
+
+ SetDisabledAtNil sets the value for DisabledAt to be an explicit nil
+
+### UnsetDisabledAt
+`func (o *PremiumWebhookSettingsResponse) UnsetDisabledAt()`
+
+UnsetDisabledAt ensures that no value is present for DisabledAt, not even an explicit nil
+### GetDisabledReason
+
+`func (o *PremiumWebhookSettingsResponse) GetDisabledReason() string`
+
+GetDisabledReason returns the DisabledReason field if non-nil, zero value otherwise.
+
+### GetDisabledReasonOk
+
+`func (o *PremiumWebhookSettingsResponse) GetDisabledReasonOk() (*string, bool)`
+
+GetDisabledReasonOk returns a tuple with the DisabledReason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisabledReason
+
+`func (o *PremiumWebhookSettingsResponse) SetDisabledReason(v string)`
+
+SetDisabledReason sets DisabledReason field to given value.
+
+### HasDisabledReason
+
+`func (o *PremiumWebhookSettingsResponse) HasDisabledReason() bool`
+
+HasDisabledReason returns a boolean if a field has been set.
+
+### SetDisabledReasonNil
+
+`func (o *PremiumWebhookSettingsResponse) SetDisabledReasonNil(b bool)`
+
+ SetDisabledReasonNil sets the value for DisabledReason to be an explicit nil
+
+### UnsetDisabledReason
+`func (o *PremiumWebhookSettingsResponse) UnsetDisabledReason()`
+
+UnsetDisabledReason ensures that no value is present for DisabledReason, not even an explicit nil
 ### GetEnabled
 
 `func (o *PremiumWebhookSettingsResponse) GetEnabled() bool`

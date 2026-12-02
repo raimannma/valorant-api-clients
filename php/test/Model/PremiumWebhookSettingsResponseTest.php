@@ -89,9 +89,36 @@ class PremiumWebhookSettingsResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "consecutive_failures"
+     */
+    public function testPropertyConsecutiveFailures()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "created_at"
      */
     public function testPropertyCreatedAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "disabled_at"
+     */
+    public function testPropertyDisabledAt()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "disabled_reason"
+     */
+    public function testPropertyDisabledReason()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

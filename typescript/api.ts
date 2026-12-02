@@ -1862,7 +1862,10 @@ export type PremiumWebhookMmrHistoryVersion = typeof PremiumWebhookMmrHistoryVer
 
 export interface PremiumWebhookSettingsResponse {
     '_id'?: BsonObjectIdResponse | null;
+    'consecutive_failures': number;
     'created_at': BsonDateTimeResponse;
+    'disabled_at'?: BsonDateTimeResponse | null;
+    'disabled_reason'?: string | null;
     'enabled': boolean;
     'events': Array<PremiumWebhookEvent>;
     'match_response_schema': PremiumWebhookMatchVersion;
@@ -2503,6 +2506,123 @@ export const PremiumApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary List premium webhook deliveries
+         * @param {number} [limit] Number of deliveries to return, newest first. Default 50, maximum 200.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listWebhookDeliveries: async (limit?: number, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/public/v1/premium/webhook/deliveries`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "api_key", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Resets the tracked user\'s polling state so the latest match is delivered again on the next poll. Only the most recent match is sent.
+         * @summary Redeliver the latest match for a tracked user
+         * @param {string} id Tracked user MongoDB ObjectId: 24 hexadecimal characters
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        redeliverWebhookUser: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('redeliverWebhookUser', 'id', id)
+            const localVarPath = `/public/v1/premium/webhook/users/{id}/redeliver`
+                .replace('{id}', encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "api_key", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Sends a signed sample payload with event TEST synchronously and returns the endpoint\'s HTTP status. Does not require the webhook to be enabled and is not written to the delivery log.
+         * @summary Send a test event to the configured webhook URL
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        testWebhook: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/public/v1/premium/webhook/test`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication api_key_query required
+            await setApiKeyToObject(localVarQueryParameter, "api_key", configuration)
+
+            // authentication api_key_header required
+            await setApiKeyToObject(localVarHeaderParameter, "Authorization", configuration)
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Update premium webhook user
          * @param {string} id Tracked user MongoDB ObjectId: 24 hexadecimal characters
          * @param {PremiumWebhookUserUpdateRequest} premiumWebhookUserUpdateRequest 
@@ -2595,6 +2715,44 @@ export const PremiumApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary List premium webhook deliveries
+         * @param {number} [limit] Number of deliveries to return, newest first. Default 50, maximum 200.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async listWebhookDeliveries(limit?: number, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.listWebhookDeliveries(limit, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PremiumApi.listWebhookDeliveries']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Resets the tracked user\'s polling state so the latest match is delivered again on the next poll. Only the most recent match is sent.
+         * @summary Redeliver the latest match for a tracked user
+         * @param {string} id Tracked user MongoDB ObjectId: 24 hexadecimal characters
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async redeliverWebhookUser(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.redeliverWebhookUser(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PremiumApi.redeliverWebhookUser']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Sends a signed sample payload with event TEST synchronously and returns the endpoint\'s HTTP status. Does not require the webhook to be enabled and is not written to the delivery log.
+         * @summary Send a test event to the configured webhook URL
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async testWebhook(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.testWebhook(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['PremiumApi.testWebhook']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
          * @summary Update premium webhook user
          * @param {string} id Tracked user MongoDB ObjectId: 24 hexadecimal characters
          * @param {PremiumWebhookUserUpdateRequest} premiumWebhookUserUpdateRequest 
@@ -2647,6 +2805,35 @@ export const PremiumApiFactory = function (configuration?: Configuration, basePa
         },
         /**
          * 
+         * @summary List premium webhook deliveries
+         * @param {PremiumApiListWebhookDeliveriesRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        listWebhookDeliveries(requestParameters: PremiumApiListWebhookDeliveriesRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+            return localVarFp.listWebhookDeliveries(requestParameters.limit, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Resets the tracked user\'s polling state so the latest match is delivered again on the next poll. Only the most recent match is sent.
+         * @summary Redeliver the latest match for a tracked user
+         * @param {PremiumApiRedeliverWebhookUserRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        redeliverWebhookUser(requestParameters: PremiumApiRedeliverWebhookUserRequest, options?: RawAxiosRequestConfig): AxiosPromise<object> {
+            return localVarFp.redeliverWebhookUser(requestParameters.id, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Sends a signed sample payload with event TEST synchronously and returns the endpoint\'s HTTP status. Does not require the webhook to be enabled and is not written to the delivery log.
+         * @summary Send a test event to the configured webhook URL
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        testWebhook(options?: RawAxiosRequestConfig): AxiosPromise<object> {
+            return localVarFp.testWebhook(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Update premium webhook user
          * @param {PremiumApiUpdateWebhookUserRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
@@ -2669,6 +2856,26 @@ export interface PremiumApiAddWebhookUserRequest {
  * Request parameters for deleteWebhookUser operation in PremiumApi.
  */
 export interface PremiumApiDeleteWebhookUserRequest {
+    /**
+     * Tracked user MongoDB ObjectId: 24 hexadecimal characters
+     */
+    readonly id: string
+}
+
+/**
+ * Request parameters for listWebhookDeliveries operation in PremiumApi.
+ */
+export interface PremiumApiListWebhookDeliveriesRequest {
+    /**
+     * Number of deliveries to return, newest first. Default 50, maximum 200.
+     */
+    readonly limit?: number
+}
+
+/**
+ * Request parameters for redeliverWebhookUser operation in PremiumApi.
+ */
+export interface PremiumApiRedeliverWebhookUserRequest {
     /**
      * Tracked user MongoDB ObjectId: 24 hexadecimal characters
      */
@@ -2721,6 +2928,38 @@ export class PremiumApi extends BaseAPI {
      */
     public getWebhookSettings(options?: RawAxiosRequestConfig) {
         return PremiumApiFp(this.configuration).getWebhookSettings(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary List premium webhook deliveries
+     * @param {PremiumApiListWebhookDeliveriesRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public listWebhookDeliveries(requestParameters: PremiumApiListWebhookDeliveriesRequest = {}, options?: RawAxiosRequestConfig) {
+        return PremiumApiFp(this.configuration).listWebhookDeliveries(requestParameters.limit, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Resets the tracked user\'s polling state so the latest match is delivered again on the next poll. Only the most recent match is sent.
+     * @summary Redeliver the latest match for a tracked user
+     * @param {PremiumApiRedeliverWebhookUserRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public redeliverWebhookUser(requestParameters: PremiumApiRedeliverWebhookUserRequest, options?: RawAxiosRequestConfig) {
+        return PremiumApiFp(this.configuration).redeliverWebhookUser(requestParameters.id, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Sends a signed sample payload with event TEST synchronously and returns the endpoint\'s HTTP status. Does not require the webhook to be enabled and is not written to the delivery log.
+     * @summary Send a test event to the configured webhook URL
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public testWebhook(options?: RawAxiosRequestConfig) {
+        return PremiumApiFp(this.configuration).testWebhook(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

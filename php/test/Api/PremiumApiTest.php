@@ -108,6 +108,42 @@ class PremiumApiTest extends TestCase
     }
 
     /**
+     * Test case for listWebhookDeliveries
+     *
+     * List premium webhook deliveries.
+     *
+     */
+    public function testListWebhookDeliveries()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for redeliverWebhookUser
+     *
+     * Redeliver the latest match for a tracked user.
+     *
+     */
+    public function testRedeliverWebhookUser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for testWebhook
+     *
+     * Send a test event to the configured webhook URL.
+     *
+     */
+    public function testTestWebhook()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for updateWebhookUser
      *
      * Update premium webhook user.

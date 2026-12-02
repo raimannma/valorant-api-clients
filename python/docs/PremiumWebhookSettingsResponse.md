@@ -6,7 +6,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | [**BsonObjectIdResponse**](BsonObjectIdResponse.md) |  | [optional] 
+**consecutive_failures** | **int** |  | 
 **created_at** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | 
+**disabled_at** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | [optional] 
+**disabled_reason** | **str** |  | [optional] 
 **enabled** | **bool** |  | 
 **events** | [**List[PremiumWebhookEvent]**](PremiumWebhookEvent.md) |  | 
 **match_response_schema** | [**PremiumWebhookMatchVersion**](PremiumWebhookMatchVersion.md) |  | 

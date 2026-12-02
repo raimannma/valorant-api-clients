@@ -63,6 +63,29 @@ class PremiumApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test listWebhookDeliveries
+        should("test listWebhookDeliveries") {
+            // uncomment below to test listWebhookDeliveries
+            //val limit : kotlin.Int = 56 // kotlin.Int | Number of deliveries to return, newest first. Default 50, maximum 200.
+            //val result : kotlin.Any = apiInstance.listWebhookDeliveries(limit)
+            //result shouldBe ("TODO")
+        }
+
+        // to test redeliverWebhookUser
+        should("test redeliverWebhookUser") {
+            // uncomment below to test redeliverWebhookUser
+            //val id : kotlin.String = id_example // kotlin.String | Tracked user MongoDB ObjectId: 24 hexadecimal characters
+            //val result : kotlin.Any = apiInstance.redeliverWebhookUser(id)
+            //result shouldBe ("TODO")
+        }
+
+        // to test testWebhook
+        should("test testWebhook") {
+            // uncomment below to test testWebhook
+            //val result : kotlin.Any = apiInstance.testWebhook()
+            //result shouldBe ("TODO")
+        }
+
         // to test updateWebhookUser
         should("test updateWebhookUser") {
             // uncomment below to test updateWebhookUser

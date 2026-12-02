@@ -9,7 +9,10 @@ import 'package:henrikdev_api_client/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | [**BsonObjectIdResponse**](BsonObjectIdResponse.md) |  | [optional] 
+**consecutiveFailures** | **int** |  | 
 **createdAt** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | 
+**disabledAt** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | [optional] 
+**disabledReason** | **String** |  | [optional] 
 **enabled** | **bool** |  | 
 **events** | [**List<PremiumWebhookEvent>**](PremiumWebhookEvent.md) |  | [default to const []]
 **matchResponseSchema** | [**PremiumWebhookMatchVersion**](PremiumWebhookMatchVersion.md) |  | 

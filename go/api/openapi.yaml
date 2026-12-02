@@ -4025,6 +4025,125 @@ paths:
       summary: Update premium webhook user
       tags:
       - premium
+  /public/v1/premium/webhook/deliveries:
+    get:
+      operationId: list_webhook_deliveries
+      parameters:
+      - description: "Number of deliveries to return, newest first. Default 50, maximum\
+          \ 200."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int32
+          minimum: 0
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+          description: "Recent delivery attempts with status, error, delivery_id (matches\
+            \ the X-HenrikDev-Delivery header and payload id) and attempt number."
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendError"
+          description: Unauthorized
+        "500":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendError"
+          description: Internal Server Error
+      security:
+      - api_key_header: []
+      - api_key_query: []
+      summary: List premium webhook deliveries
+      tags:
+      - premium
+  /public/v1/premium/webhook/users/{id}/redeliver:
+    post:
+      description: Resets the tracked user's polling state so the latest match is
+        delivered again on the next poll. Only the most recent match is sent.
+      operationId: redeliver_webhook_user
+      parameters:
+      - description: "Tracked user MongoDB ObjectId: 24 hexadecimal characters"
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[0-9a-fA-F]{24}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+          description: Redelivery scheduled
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendError"
+          description: Bad Request
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendError"
+          description: Unauthorized
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendError"
+          description: Tracked user not found
+      security:
+      - api_key_header: []
+      - api_key_query: []
+      summary: Redeliver the latest match for a tracked user
+      tags:
+      - premium
+  /public/v1/premium/webhook/test:
+    post:
+      description: Sends a signed sample payload with event TEST synchronously and
+        returns the endpoint's HTTP status. Does not require the webhook to be enabled
+        and is not written to the delivery log.
+      operationId: test_webhook
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+          description: "Result of the test request: success, HTTP status (0 if no\
+            \ response) and error text"
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendError"
+          description: Unauthorized
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendError"
+          description: No webhook configured
+      security:
+      - api_key_header: []
+      - api_key_query: []
+      summary: Send a test event to the configured webhook URL
+      tags:
+      - premium
 components:
   schemas:
     APIError:
@@ -21155,8 +21274,18 @@ components:
           allOf:
           - $ref: "#/components/schemas/BsonObjectIdResponse"
           nullable: true
+        consecutive_failures:
+          format: int32
+          type: integer
         created_at:
           $ref: "#/components/schemas/BsonDateTimeResponse"
+        disabled_at:
+          allOf:
+          - $ref: "#/components/schemas/BsonDateTimeResponse"
+          nullable: true
+        disabled_reason:
+          nullable: true
+          type: string
         enabled:
           type: boolean
         events:
@@ -21177,6 +21306,7 @@ components:
         userid:
           type: string
       required:
+      - consecutive_failures
       - created_at
       - enabled
       - events

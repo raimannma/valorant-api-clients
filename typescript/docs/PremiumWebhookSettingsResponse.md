@@ -6,7 +6,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **_id** | [**BsonObjectIdResponse**](BsonObjectIdResponse.md) |  | [optional] [default to undefined]
+**consecutive_failures** | **number** |  | [default to undefined]
 **created_at** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | [default to undefined]
+**disabled_at** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | [optional] [default to undefined]
+**disabled_reason** | **string** |  | [optional] [default to undefined]
 **enabled** | **boolean** |  | [default to undefined]
 **events** | [**Array&lt;PremiumWebhookEvent&gt;**](PremiumWebhookEvent.md) |  | [default to undefined]
 **match_response_schema** | [**PremiumWebhookMatchVersion**](PremiumWebhookMatchVersion.md) |  | [default to undefined]
@@ -23,7 +26,10 @@ import { PremiumWebhookSettingsResponse } from 'henrikdev_api_client';
 
 const instance: PremiumWebhookSettingsResponse = {
     _id,
+    consecutive_failures,
     created_at,
+    disabled_at,
+    disabled_reason,
     enabled,
     events,
     match_response_schema,

@@ -54,9 +54,12 @@ class TestPremiumWebhookGetData(unittest.TestCase):
                     webhook_user_limit = 56, ),
                 settings = henrikdev_api_client.models.premium_webhook_settings_response.PremiumWebhookSettingsResponse(
                     _id = null, 
+                    consecutive_failures = 56, 
                     created_at = henrikdev_api_client.models.bson_date_time_response.BsonDateTimeResponse(
                         __date = henrikdev_api_client.models.bson_milliseconds_response.BsonMillisecondsResponse(
                             __number_long = '', ), ), 
+                    disabled_at = null, 
+                    disabled_reason = '', 
                     enabled = True, 
                     events = [
                         'MATCH'
@@ -113,9 +116,12 @@ class TestPremiumWebhookGetData(unittest.TestCase):
                     webhook_user_limit = 56, ),
                 settings = henrikdev_api_client.models.premium_webhook_settings_response.PremiumWebhookSettingsResponse(
                     _id = null, 
+                    consecutive_failures = 56, 
                     created_at = henrikdev_api_client.models.bson_date_time_response.BsonDateTimeResponse(
                         __date = henrikdev_api_client.models.bson_milliseconds_response.BsonMillisecondsResponse(
                             __number_long = '', ), ), 
+                    disabled_at = null, 
+                    disabled_reason = '', 
                     enabled = True, 
                     events = [
                         'MATCH'

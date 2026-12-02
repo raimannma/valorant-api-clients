@@ -5,7 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **_id** | [**\OpenAPI\Client\Model\BsonObjectIdResponse**](BsonObjectIdResponse.md) |  | [optional]
+**consecutive_failures** | **int** |  |
 **created_at** | [**\OpenAPI\Client\Model\BsonDateTimeResponse**](BsonDateTimeResponse.md) |  |
+**disabled_at** | [**\OpenAPI\Client\Model\BsonDateTimeResponse**](BsonDateTimeResponse.md) |  | [optional]
+**disabled_reason** | **string** |  | [optional]
 **enabled** | **bool** |  |
 **events** | [**\OpenAPI\Client\Model\PremiumWebhookEvent[]**](PremiumWebhookEvent.md) |  |
 **match_response_schema** | [**\OpenAPI\Client\Model\PremiumWebhookMatchVersion**](PremiumWebhookMatchVersion.md) |  |

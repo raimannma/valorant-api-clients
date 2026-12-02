@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from henrikdev_api_client.models.bson_date_time_response import BsonDateTimeResponse
 from henrikdev_api_client.models.bson_object_id_response import BsonObjectIdResponse
@@ -33,7 +33,10 @@ class PremiumWebhookSettingsResponse(BaseModel):
     PremiumWebhookSettingsResponse
     """ # noqa: E501
     id: Optional[BsonObjectIdResponse] = Field(default=None, alias="_id")
+    consecutive_failures: StrictInt
     created_at: BsonDateTimeResponse
+    disabled_at: Optional[BsonDateTimeResponse] = None
+    disabled_reason: Optional[StrictStr] = None
     enabled: StrictBool
     events: List[PremiumWebhookEvent]
     match_response_schema: PremiumWebhookMatchVersion
@@ -42,7 +45,7 @@ class PremiumWebhookSettingsResponse(BaseModel):
     updated_at: BsonDateTimeResponse
     url: StrictStr
     userid: StrictStr
-    __properties: ClassVar[List[str]] = ["_id", "created_at", "enabled", "events", "match_response_schema", "mmr_history_response_schema", "secret", "updated_at", "url", "userid"]
+    __properties: ClassVar[List[str]] = ["_id", "consecutive_failures", "created_at", "disabled_at", "disabled_reason", "enabled", "events", "match_response_schema", "mmr_history_response_schema", "secret", "updated_at", "url", "userid"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +92,9 @@ class PremiumWebhookSettingsResponse(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of created_at
         if self.created_at:
             _dict['created_at'] = self.created_at.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of disabled_at
+        if self.disabled_at:
+            _dict['disabled_at'] = self.disabled_at.to_dict()
         # override the default output from pydantic by calling `to_dict()` of updated_at
         if self.updated_at:
             _dict['updated_at'] = self.updated_at.to_dict()
@@ -96,6 +102,16 @@ class PremiumWebhookSettingsResponse(BaseModel):
         # and model_fields_set contains the field
         if self.id is None and "id" in self.model_fields_set:
             _dict['_id'] = None
+
+        # set to None if disabled_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.disabled_at is None and "disabled_at" in self.model_fields_set:
+            _dict['disabled_at'] = None
+
+        # set to None if disabled_reason (nullable) is None
+        # and model_fields_set contains the field
+        if self.disabled_reason is None and "disabled_reason" in self.model_fields_set:
+            _dict['disabled_reason'] = None
 
         return _dict
 
@@ -110,7 +126,10 @@ class PremiumWebhookSettingsResponse(BaseModel):
 
         _obj = cls.model_validate({
             "_id": BsonObjectIdResponse.from_dict(obj["_id"]) if obj.get("_id") is not None else None,
+            "consecutive_failures": obj.get("consecutive_failures"),
             "created_at": BsonDateTimeResponse.from_dict(obj["created_at"]) if obj.get("created_at") is not None else None,
+            "disabled_at": BsonDateTimeResponse.from_dict(obj["disabled_at"]) if obj.get("disabled_at") is not None else None,
+            "disabled_reason": obj.get("disabled_reason"),
             "enabled": obj.get("enabled"),
             "events": obj.get("events"),
             "match_response_schema": obj.get("match_response_schema"),

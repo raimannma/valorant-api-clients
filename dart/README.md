@@ -70,6 +70,9 @@ Class | Method | HTTP request | Description
 *PremiumApi* | [**addWebhookUser**](doc//PremiumApi.md#addwebhookuser) | **POST** /public/v1/premium/webhook/users | Add premium webhook user
 *PremiumApi* | [**deleteWebhookUser**](doc//PremiumApi.md#deletewebhookuser) | **DELETE** /public/v1/premium/webhook/users/{id} | Delete premium webhook user
 *PremiumApi* | [**getWebhookSettings**](doc//PremiumApi.md#getwebhooksettings) | **GET** /public/v1/premium/webhook | Get premium webhook settings
+*PremiumApi* | [**listWebhookDeliveries**](doc//PremiumApi.md#listwebhookdeliveries) | **GET** /public/v1/premium/webhook/deliveries | List premium webhook deliveries
+*PremiumApi* | [**redeliverWebhookUser**](doc//PremiumApi.md#redeliverwebhookuser) | **POST** /public/v1/premium/webhook/users/{id}/redeliver | Redeliver the latest match for a tracked user
+*PremiumApi* | [**testWebhook**](doc//PremiumApi.md#testwebhook) | **POST** /public/v1/premium/webhook/test | Send a test event to the configured webhook URL
 *PremiumApi* | [**updateWebhookUser**](doc//PremiumApi.md#updatewebhookuser) | **PUT** /public/v1/premium/webhook/users/{id} | Update premium webhook user
 *ValorantApi* | [**crosshair**](doc//ValorantApi.md#crosshair) | **GET** /valorant/v1/crosshair/generate | Generate crosshair image (v1)
 *ValorantApi* | [**esportsEventV2**](doc//ValorantApi.md#esportseventv2) | **GET** /valorant/v2/esports/vlr/events/{event_id}/matches | Get VLR event matches (v2)

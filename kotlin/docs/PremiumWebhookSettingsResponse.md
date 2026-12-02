@@ -4,6 +4,7 @@
 ## Properties
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
+| **consecutiveFailures** | **kotlin.Int** |  |  |
 | **createdAt** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  |  |
 | **enabled** | **kotlin.Boolean** |  |  |
 | **events** | [**kotlin.collections.List&lt;PremiumWebhookEvent&gt;**](PremiumWebhookEvent.md) |  |  |
@@ -14,6 +15,8 @@
 | **url** | **kotlin.String** |  |  |
 | **userid** | **kotlin.String** |  |  |
 | **id** | [**BsonObjectIdResponse**](BsonObjectIdResponse.md) |  |  [optional] |
+| **disabledAt** | [**BsonDateTimeResponse**](BsonDateTimeResponse.md) |  |  [optional] |
+| **disabledReason** | **kotlin.String** |  |  [optional] |
 
 
 

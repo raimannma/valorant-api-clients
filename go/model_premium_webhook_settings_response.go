@@ -22,7 +22,10 @@ var _ MappedNullable = &PremiumWebhookSettingsResponse{}
 // PremiumWebhookSettingsResponse struct for PremiumWebhookSettingsResponse
 type PremiumWebhookSettingsResponse struct {
 	Id NullableBsonObjectIdResponse `json:"_id,omitempty"`
+	ConsecutiveFailures int32 `json:"consecutive_failures"`
 	CreatedAt BsonDateTimeResponse `json:"created_at"`
+	DisabledAt NullableBsonDateTimeResponse `json:"disabled_at,omitempty"`
+	DisabledReason NullableString `json:"disabled_reason,omitempty"`
 	Enabled bool `json:"enabled"`
 	Events []PremiumWebhookEvent `json:"events"`
 	MatchResponseSchema PremiumWebhookMatchVersion `json:"match_response_schema"`
@@ -39,8 +42,9 @@ type _PremiumWebhookSettingsResponse PremiumWebhookSettingsResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPremiumWebhookSettingsResponse(createdAt BsonDateTimeResponse, enabled bool, events []PremiumWebhookEvent, matchResponseSchema PremiumWebhookMatchVersion, mmrHistoryResponseSchema PremiumWebhookMmrHistoryVersion, secret string, updatedAt BsonDateTimeResponse, url string, userid string) *PremiumWebhookSettingsResponse {
+func NewPremiumWebhookSettingsResponse(consecutiveFailures int32, createdAt BsonDateTimeResponse, enabled bool, events []PremiumWebhookEvent, matchResponseSchema PremiumWebhookMatchVersion, mmrHistoryResponseSchema PremiumWebhookMmrHistoryVersion, secret string, updatedAt BsonDateTimeResponse, url string, userid string) *PremiumWebhookSettingsResponse {
 	this := PremiumWebhookSettingsResponse{}
+	this.ConsecutiveFailures = consecutiveFailures
 	this.CreatedAt = createdAt
 	this.Enabled = enabled
 	this.Events = events
@@ -103,6 +107,30 @@ func (o *PremiumWebhookSettingsResponse) UnsetId() {
 	o.Id.Unset()
 }
 
+// GetConsecutiveFailures returns the ConsecutiveFailures field value
+func (o *PremiumWebhookSettingsResponse) GetConsecutiveFailures() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.ConsecutiveFailures
+}
+
+// GetConsecutiveFailuresOk returns a tuple with the ConsecutiveFailures field value
+// and a boolean to check if the value has been set.
+func (o *PremiumWebhookSettingsResponse) GetConsecutiveFailuresOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ConsecutiveFailures, true
+}
+
+// SetConsecutiveFailures sets field value
+func (o *PremiumWebhookSettingsResponse) SetConsecutiveFailures(v int32) {
+	o.ConsecutiveFailures = v
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *PremiumWebhookSettingsResponse) GetCreatedAt() BsonDateTimeResponse {
 	if o == nil {
@@ -125,6 +153,90 @@ func (o *PremiumWebhookSettingsResponse) GetCreatedAtOk() (*BsonDateTimeResponse
 // SetCreatedAt sets field value
 func (o *PremiumWebhookSettingsResponse) SetCreatedAt(v BsonDateTimeResponse) {
 	o.CreatedAt = v
+}
+
+// GetDisabledAt returns the DisabledAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PremiumWebhookSettingsResponse) GetDisabledAt() BsonDateTimeResponse {
+	if o == nil || IsNil(o.DisabledAt.Get()) {
+		var ret BsonDateTimeResponse
+		return ret
+	}
+	return *o.DisabledAt.Get()
+}
+
+// GetDisabledAtOk returns a tuple with the DisabledAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PremiumWebhookSettingsResponse) GetDisabledAtOk() (*BsonDateTimeResponse, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DisabledAt.Get(), o.DisabledAt.IsSet()
+}
+
+// HasDisabledAt returns a boolean if a field has been set.
+func (o *PremiumWebhookSettingsResponse) HasDisabledAt() bool {
+	if o != nil && o.DisabledAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisabledAt gets a reference to the given NullableBsonDateTimeResponse and assigns it to the DisabledAt field.
+func (o *PremiumWebhookSettingsResponse) SetDisabledAt(v BsonDateTimeResponse) {
+	o.DisabledAt.Set(&v)
+}
+// SetDisabledAtNil sets the value for DisabledAt to be an explicit nil
+func (o *PremiumWebhookSettingsResponse) SetDisabledAtNil() {
+	o.DisabledAt.Set(nil)
+}
+
+// UnsetDisabledAt ensures that no value is present for DisabledAt, not even an explicit nil
+func (o *PremiumWebhookSettingsResponse) UnsetDisabledAt() {
+	o.DisabledAt.Unset()
+}
+
+// GetDisabledReason returns the DisabledReason field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PremiumWebhookSettingsResponse) GetDisabledReason() string {
+	if o == nil || IsNil(o.DisabledReason.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DisabledReason.Get()
+}
+
+// GetDisabledReasonOk returns a tuple with the DisabledReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PremiumWebhookSettingsResponse) GetDisabledReasonOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DisabledReason.Get(), o.DisabledReason.IsSet()
+}
+
+// HasDisabledReason returns a boolean if a field has been set.
+func (o *PremiumWebhookSettingsResponse) HasDisabledReason() bool {
+	if o != nil && o.DisabledReason.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisabledReason gets a reference to the given NullableString and assigns it to the DisabledReason field.
+func (o *PremiumWebhookSettingsResponse) SetDisabledReason(v string) {
+	o.DisabledReason.Set(&v)
+}
+// SetDisabledReasonNil sets the value for DisabledReason to be an explicit nil
+func (o *PremiumWebhookSettingsResponse) SetDisabledReasonNil() {
+	o.DisabledReason.Set(nil)
+}
+
+// UnsetDisabledReason ensures that no value is present for DisabledReason, not even an explicit nil
+func (o *PremiumWebhookSettingsResponse) UnsetDisabledReason() {
+	o.DisabledReason.Unset()
 }
 
 // GetEnabled returns the Enabled field value
@@ -332,7 +444,14 @@ func (o PremiumWebhookSettingsResponse) ToMap() (map[string]interface{}, error) 
 	if o.Id.IsSet() {
 		toSerialize["_id"] = o.Id.Get()
 	}
+	toSerialize["consecutive_failures"] = o.ConsecutiveFailures
 	toSerialize["created_at"] = o.CreatedAt
+	if o.DisabledAt.IsSet() {
+		toSerialize["disabled_at"] = o.DisabledAt.Get()
+	}
+	if o.DisabledReason.IsSet() {
+		toSerialize["disabled_reason"] = o.DisabledReason.Get()
+	}
 	toSerialize["enabled"] = o.Enabled
 	toSerialize["events"] = o.Events
 	toSerialize["match_response_schema"] = o.MatchResponseSchema
@@ -349,6 +468,7 @@ func (o *PremiumWebhookSettingsResponse) UnmarshalJSON(data []byte) (err error) 
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"consecutive_failures",
 		"created_at",
 		"enabled",
 		"events",

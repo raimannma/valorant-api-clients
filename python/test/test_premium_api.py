@@ -47,6 +47,27 @@ class TestPremiumApi(unittest.TestCase):
         """
         pass
 
+    def test_list_webhook_deliveries(self) -> None:
+        """Test case for list_webhook_deliveries
+
+        List premium webhook deliveries
+        """
+        pass
+
+    def test_redeliver_webhook_user(self) -> None:
+        """Test case for redeliver_webhook_user
+
+        Redeliver the latest match for a tracked user
+        """
+        pass
+
+    def test_test_webhook(self) -> None:
+        """Test case for test_webhook
+
+        Send a test event to the configured webhook URL
+        """
+        pass
+
     def test_update_webhook_user(self) -> None:
         """Test case for update_webhook_user
 

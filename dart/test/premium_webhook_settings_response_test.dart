@@ -21,8 +21,23 @@ void main() {
       // TODO
     });
 
+    // int consecutiveFailures
+    test('to test the property `consecutiveFailures`', () async {
+      // TODO
+    });
+
     // BsonDateTimeResponse createdAt
     test('to test the property `createdAt`', () async {
+      // TODO
+    });
+
+    // BsonDateTimeResponse disabledAt
+    test('to test the property `disabledAt`', () async {
+      // TODO
+    });
+
+    // String disabledReason
+    test('to test the property `disabledReason`', () async {
       // TODO
     });
 

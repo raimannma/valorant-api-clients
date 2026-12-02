@@ -38,6 +38,12 @@ class PremiumWebhookSettingsResponseTest : ShouldSpec() {
         // uncomment below to create an instance of PremiumWebhookSettingsResponse
         //val modelInstance = PremiumWebhookSettingsResponse()
 
+        // to test the property `consecutiveFailures`
+        should("test consecutiveFailures") {
+            // uncomment below to test the property
+            //modelInstance.consecutiveFailures shouldBe ("TODO")
+        }
+
         // to test the property `createdAt`
         should("test createdAt") {
             // uncomment below to test the property
@@ -96,6 +102,18 @@ class PremiumWebhookSettingsResponseTest : ShouldSpec() {
         should("test id") {
             // uncomment below to test the property
             //modelInstance.id shouldBe ("TODO")
+        }
+
+        // to test the property `disabledAt`
+        should("test disabledAt") {
+            // uncomment below to test the property
+            //modelInstance.disabledAt shouldBe ("TODO")
+        }
+
+        // to test the property `disabledReason`
+        should("test disabledReason") {
+            // uncomment below to test the property
+            //modelInstance.disabledReason shouldBe ("TODO")
         }
 
     }

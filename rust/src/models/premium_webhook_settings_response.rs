@@ -15,8 +15,14 @@ use serde::{Deserialize, Serialize};
 pub struct PremiumWebhookSettingsResponse {
     #[serde(rename = "_id", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub _id: Option<Option<Box<models::BsonObjectIdResponse>>>,
+    #[serde(rename = "consecutive_failures")]
+    pub consecutive_failures: i32,
     #[serde(rename = "created_at")]
     pub created_at: Box<models::BsonDateTimeResponse>,
+    #[serde(rename = "disabled_at", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub disabled_at: Option<Option<Box<models::BsonDateTimeResponse>>>,
+    #[serde(rename = "disabled_reason", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub disabled_reason: Option<Option<String>>,
     #[serde(rename = "enabled")]
     pub enabled: bool,
     #[serde(rename = "events")]
@@ -36,10 +42,13 @@ pub struct PremiumWebhookSettingsResponse {
 }
 
 impl PremiumWebhookSettingsResponse {
-    pub fn new(created_at: models::BsonDateTimeResponse, enabled: bool, events: Vec<models::PremiumWebhookEvent>, match_response_schema: models::PremiumWebhookMatchVersion, mmr_history_response_schema: models::PremiumWebhookMmrHistoryVersion, secret: String, updated_at: models::BsonDateTimeResponse, url: String, userid: String) -> PremiumWebhookSettingsResponse {
+    pub fn new(consecutive_failures: i32, created_at: models::BsonDateTimeResponse, enabled: bool, events: Vec<models::PremiumWebhookEvent>, match_response_schema: models::PremiumWebhookMatchVersion, mmr_history_response_schema: models::PremiumWebhookMmrHistoryVersion, secret: String, updated_at: models::BsonDateTimeResponse, url: String, userid: String) -> PremiumWebhookSettingsResponse {
         PremiumWebhookSettingsResponse {
             _id: None,
+            consecutive_failures,
             created_at: Box::new(created_at),
+            disabled_at: None,
+            disabled_reason: None,
             enabled,
             events,
             match_response_schema,
